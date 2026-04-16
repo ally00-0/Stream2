@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AllyStream</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="logo">♬ AllyStream</div>
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search songs, artists, albums…" oninput="handleSearch(this.value)">
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="sidebar">
+        <div class="sidebar-label">Menu</div>
+        <button class="nav-btn active" id="homeBtn" onclick="showHome()">🏠 Home</button>
+        <div class="sidebar-label" style="margin-top:18px">Albums</div>
+        <div id="sideAlbums"></div>
+      </div>
+      <div class="content" id="content"></div>
+    </div>
+
+    <div class="player">
+      <div class="now-playing">
+        <div class="now-cover" id="nowCover">♬</div>
+        <div style="flex:1;min-width:0">
+          <div class="now-title" id="nowTitle">Select a song</div>
+          <div class="now-artist" id="nowArtist">AllyStream</div>
+        </div>
+        <button class="heart" id="heartBtn" onclick="toggleLike()">♡</button>
+        <button class="download-btn" id="downloadBtn" onclick="downloadSong()" title="Download">⬇</button>
+      </div>
+
+      <div class="controls-center">
+        <div class="ctrl-row">
+          <button class="cbtn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">⇌</button>
+          <button class="cbtn" onclick="prevTrack()" title="Previous">⏮</button>
+          <button class="ppbtn" id="ppBtn" onclick="togglePlay()">▶</button>
+          <button class="cbtn" onclick="nextTrack()" title="Next">⏭</button>
+          <button class="cbtn" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">↺</button>
+        </div>
+        <div class="prog-row">
+          <span class="time" id="curTime">0:00</span>
+          <div class="prog-track" id="progTrack" onclick="seekClick(event)">
+            <div class="prog-fill" id="progFill" style="width:0%"></div>
+            <div class="prog-thumb" id="progThumb"></div>
+          </div>
+          <span class="time" id="durTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="vol-row">
+        <button class="vbtn" id="volBtn" onclick="toggleMute()">🔊</button>
+        <input type="range" class="vslider" id="volSlider" min="0" max="100" value="80" oninput="setVol(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <audio id="aud" preload="metadata"></audio>
+  <script src="script.js" defer></script>
+</body>
+</html>
